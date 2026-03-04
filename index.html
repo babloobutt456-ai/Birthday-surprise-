@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise 🎀</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom right, #ffb6c1, #ff69b4);
+    text-align: center;
+    font-family: Comic Sans MS;
+    overflow: hidden;
+}
+
+h1 {
+    color: white;
+    margin-top: 80px;
+    font-size: 32px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 25px #fff; }
+}
+
+.pandas {
+    font-size: 50px;
+    margin: 30px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+button {
+    padding: 18px 35px;
+    font-size: 22px;
+    background-color: white;
+    color: #ff1493;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background-color: #ffe4ec;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 id="title">💖 Happy Birthday Moto Princess 💖</h1>
+
+<div class="pandas" id="panda">
+🐼💕🐼 🐼✨🐼 🐼🌸🐼
+</div>
+
+<button onclick="openGift()">🎁 Open the Gift 🎁</button>
+
+<script>
+function openGift() {
+    document.getElementById("title").innerHTML =
+    "👑 HAPPY BIRTHDAY MOTO QUEEN 👑";
+
+    document.getElementById("panda").innerHTML =
+    "🐼🎀🐼 🐼💖🐼 🐼🎂🐼";
+
+    document.querySelector("button").style.display = "none";
+}
+
+/* Create floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
